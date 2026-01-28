@@ -1,0 +1,211 @@
+<style>
+/* =====================================================
+   DESIGN TOKENS (GLOBAL VARIABLES)
+===================================================== */
+:root {
+  /* ---------- Color Palette ---------- */
+  --clr-bg-main: #0b0b0b;
+  --clr-bg-surface: #161616;
+  --clr-bg-header: #111111;
+  --clr-bg-elevated: #1f1f1f;
+  --clr-bg-highlight: #2a2a2a;
+
+  --clr-border: #333333;
+
+  --clr-text-primary: #eaeaea;
+  --clr-text-secondary: #9a9a9a;
+  --clr-text-accent: #f5c518;
+
+  --clr-positive: #5cb85c;
+  --clr-negative: #d9534f;
+  --clr-warning: #f0ad4e;
+
+  /* ---------- Typography ---------- */
+  --font-family-base: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 14px;
+  --fs-lg: 18px;
+
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ---------- Spacing ---------- */
+  --space-2xs: 2px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+
+  /* ---------- Radius ---------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* ---------- Layout ---------- */
+  --max-width: 720px;
+
+  /* ---------- Transitions ---------- */
+  --transition-fast: 120ms ease-in-out;
+}
+
+/* =====================================================
+   RESET / BASE
+===================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--clr-bg-main);
+  color: var(--clr-text-primary);
+  font-family: var(--font-family-base);
+  font-size: var(--fs-md);
+  line-height: 1.45;
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--clr-bg-header);
+  border-bottom: 1px solid var(--clr-border);
+  padding: var(--space-md);
+  text-align: center;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  color: var(--clr-text-accent);
+}
+
+/* =====================================================
+   MAIN LAYOUT
+===================================================== */
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-md);
+}
+
+/* =====================================================
+   CARDS / SECTIONS
+===================================================== */
+section.card {
+  background: var(--clr-bg-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-sm);
+}
+
+.section-title {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+}
+
+.section-subtitle {
+  font-size: var(--fs-xs);
+  color: var(--clr-text-secondary);
+}
+
+/* =====================================================
+   CONTROLS / BUTTONS
+===================================================== */
+.controls {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+button {
+  width: 100%;
+  padding: var(--space-sm);
+  background: var(--clr-bg-elevated);
+  color: var(--clr-text-primary);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  transition: background var(--transition-fast);
+}
+
+button:hover {
+  background: var(--clr-bg-highlight);
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--clr-text-secondary);
+  border: 1px solid var(--clr-border);
+}
+
+button.danger {
+  background: var(--clr-negative);
+  color: #fff;
+}
+
+/* =====================================================
+   TABLES (BBGM-STYLE)
+===================================================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  margin-top: var(--space-sm);
+}
+
+th,
+td {
+  padding: var(--space-xs);
+  text-align: center;
+  border-bottom: 1px solid var(--clr-border);
+}
+
+th {
+  font-weight: var(--fw-semibold);
+  color: var(--clr-text-secondary);
+}
+
+tr.highlight {
+  background: var(--clr-bg-highlight);
+  font-weight: var(--fw-bold);
+}
+
+/* =====================================================
+   TEXT UTILITIES
+===================================================== */
+.muted {
+  font-size: var(--fs-xs);
+  color: var(--clr-text-secondary);
+}
+
+.stat-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-sm);
+  margin-top: var(--space-xs);
+}
+
+/* =====================================================
+   EVENT LOG
+===================================================== */
+.log {
+  font-size: var(--fs-xs);
+  color: var(--clr-text-secondary);
+  line-height: 1.5;
+}
+</style>
